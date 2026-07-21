@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_approval_log_user,purchase.approval.log officer,model_purchase_approval_log,purchase.group_purchase_user,1,0,0,0
+access_purchase_approval_log_manager,purchase.approval.log manager,model_purchase_approval_log,purchase_multi_approval.group_procurement_manager,1,1,1,0
+access_purchase_approval_log_account,purchase.approval.log accountant,model_purchase_approval_log,account.group_account_user,1,1,1,0
+access_purchase_order_accountant,purchase.order accountant approver,purchase.model_purchase_order,account.group_account_user,1,1,0,0
+access_reject_wizard_user,reject wizard officer,model_purchase_approval_reject_wizard,purchase.group_purchase_user,1,1,1,1
+access_reject_wizard_manager,reject wizard manager,model_purchase_approval_reject_wizard,purchase_multi_approval.group_procurement_manager,1,1,1,1
+access_reject_wizard_account,reject wizard accountant,model_purchase_approval_reject_wizard,account.group_account_user,1,1,1,1

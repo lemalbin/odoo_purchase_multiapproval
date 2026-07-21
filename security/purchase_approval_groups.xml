@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Approver group for the company director (manager/approver). In addition to
+         approve/reject, the manager operates exactly like the accountant, so this
+         group grants the accountant's full toolkit: Purchase Admin, Invoicing
+         Accountant and Stock User. (He still cannot INITIATE an RFQ - that button
+         is keyed to being an accountant-and-not-manager, avoiding self-approval.) -->
+    <record id="group_procurement_manager" model="res.groups">
+        <field name="name">Procurement Manager</field>
+        <field name="category_id" ref="base.module_category_inventory_purchase"/>
+        <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_manager')),
+                                          (4, ref('account.group_account_user')),
+                                          (4, ref('stock.group_stock_user'))]"/>
+    </record>
+
+</odoo>

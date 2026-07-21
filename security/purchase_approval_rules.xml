@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Intentionally empty. The Procurement Manager used to have bounded
+         read-only access to receipts/bills; he now operates fully (inherits the
+         accountant's groups), so those restrictive record rules were removed. -->
+</odoo>

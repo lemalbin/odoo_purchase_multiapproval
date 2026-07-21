@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="stock_picking_form_no_print_labels" model="ir.ui.view">
+        <field name="name">stock.picking.form.purchase.approval</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Note: v18 removed the header 'Print Labels' button
+                 (action_open_label_type) that v17 hid here — nothing to hide now. -->
+
+            <!-- Remove the 'Return' button (data-hotkey k) to prevent return abuse. -->
+            <xpath expr="//header/button[@data-hotkey='k']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Escape the cancel dead-end: bring a cancelled receipt back to Ready. -->
+            <xpath expr="//header/button[@name='action_cancel']" position="after">
+                <button name="action_purchase_reset_to_draft" type="object"
+                        string="Reset to Draft" class="oe_highlight"
+                        invisible="state != 'cancel' or picking_type_code != 'incoming'"
+                        groups="stock.group_stock_user"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
