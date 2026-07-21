@@ -86,7 +86,7 @@ odoo_purchase_multiapproval/
 
 ## Installation
 
-1. Copy `odoo-purchase-multi-approval` into your Odoo addons path.
+1. Copy `odoo_purchase_multiapproval` into your Odoo addons path.
 2. Update the apps list and install **Purchase Multi-Level Approval**.
 3. Assign users to **Procurement Manager** / accounting groups as needed.
 4. (Optional) Enable **Single-operator Purchase Mode** per company in Settings.
@@ -95,8 +95,37 @@ odoo_purchase_multiapproval/
 
 ## Screenshots
 
-<!-- TODO: add screenshots — PO form showing approval buttons, the audit log tab,
-     the rejection wizard, and the settings toggle. -->
+**1. Draft RFQ — Procurement Officer submits for approval**
+The status bar shows the governed flow (Draft → To Approve → Purchase Order); native "Confirm"
+is replaced by "Submit for Approval".
+
+![Draft RFQ with Submit for Approval](screenshots/01-draft-submit.png)
+
+**2. Awaiting Manager approval — Approve / Reject**
+The Procurement Manager sees dedicated Approve and Reject actions.
+
+![Manager approval stage](screenshots/02-manager-approval.png)
+
+**3. Rejected — with a mandatory reason returned to the initiator**
+A clear banner explains the order was rejected and must be acknowledged before resubmission.
+
+![Rejected order banner](screenshots/03-rejected.png)
+
+**4. Acknowledge changes → resubmit**
+Only after ticking *Changes Acknowledged* does "Submit for Approval" reappear.
+
+![Acknowledge and resubmit](screenshots/04-acknowledge-resubmit.png)
+
+**5. Approved → Purchase Order confirmed**
+Manager approval confirms the order, generates the receipt, and unlocks billing (Receive
+Products / Create Bill).
+
+![Confirmed purchase order](screenshots/05-confirmed-po.png)
+
+**6. Single-operator Purchase Mode (per-company setting)**
+Lets a manager create and confirm directly, skipping the submit step, for small shops.
+
+![Single-operator setting](screenshots/06-single-operator-setting.png)
 
 ---
 
