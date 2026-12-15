@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Accountants approve quotations submitted by salespeople.
+         Their "Sales: Own Documents Only" group limits them to their own orders
+         (Odoo's "Personal Orders" / "Personal Order Lines" rules), so these rules
+         open up the submitted ones. Rules of different groups are OR-ed. -->
+
+    <record id="rule_sale_order_approver_waiting" model="ir.rule">
+        <field name="name">Sales Approver: Orders Waiting for Approval</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="groups" eval="[(4, ref('account.group_account_invoice'))]"/>
+        <field name="domain_force">[('approval_state', '=', 'waiting_approval')]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_sale_order_line_approver" model="ir.rule">
+        <field name="name">Sales Approver: Order Lines of Submitted Orders</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="groups" eval="[(4, ref('account.group_account_invoice'))]"/>
+        <field name="domain_force">[('order_id.approval_state', 'in', ['waiting_for_approval', 'approved'])]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+</odoo>

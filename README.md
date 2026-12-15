@@ -1,4 +1,31 @@
-# Odoo Purchase Multi-Level Approval
+# Workflow Automation (Odoo 18)
+
+Maker-checker approval workflows on top of standard Odoo documents. Technical name:
+**`workflow_automation`** — clone this repository into a folder with exactly that name.
+
+```bash
+git clone https://github.com/lemalbin/odoo_purchase_multiapproval.git workflow_automation
+```
+
+## Sales approval
+
+```
+Quotation ──submit (salesperson)──►  Quotation Sent / Waiting for Approval ──approve (accountant)──►  Sales Order
+                                       (locked for the maker,                       │
+                                        accountants notified in Odoo)     invoice ──► post ──► register payment
+```
+
+- **Maker:** a salesperson (*Sales: User – Own Documents Only*) creates a quotation and clicks
+  **Submit for Approval**. The quotation is then locked and its action buttons are hidden.
+- **Checker:** an accountant (*Invoicing*) receives an Odoo notification, approves (which
+  confirms the order), creates the invoice and registers the payment.
+- Nobody can confirm an unapproved quotation — the guard sits in the confirmation logic itself,
+  so it also covers list actions, the customer portal and the API.
+- Approval records are restricted with record rules in `security/sale_approval_rules.xml`.
+
+## Purchase approval
+
+The purchase workflow below comes from the original *Purchase Multi-Level Approval* module.
 
 A production-grade **sequential approval workflow** for Odoo Purchase Orders, adding a
 governed **Procurement Officer → Procurement Manager → Accountant** chain on top of the

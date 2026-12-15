@@ -55,20 +55,20 @@
                 <button name="action_manager_confirm" type="object"
                         string="Confirm Order" class="btn-primary"
                         invisible="not single_operator_mode or not approval_is_manager or approval_state not in ('draft', 'rejected')"
-                        groups="purchase_multi_approval.group_procurement_manager"/>
+                        groups="workflow_automation.group_procurement_manager"/>
                 <button name="action_approve_manager" type="object"
                         string="Approve" class="btn-primary"
                         invisible="not approval_is_manager or approval_state != 'to_approve_manager'"
-                        groups="purchase_multi_approval.group_procurement_manager"/>
+                        groups="workflow_automation.group_procurement_manager"/>
                 <button name="action_open_reject_wizard" type="object"
                         string="Reject" class="btn-secondary"
                         invisible="not approval_is_manager or approval_state != 'to_approve_manager'"
-                        groups="purchase_multi_approval.group_procurement_manager"/>
+                        groups="workflow_automation.group_procurement_manager"/>
             </xpath>
 
             <!-- Let the approver (manager) also see the Receipt smart button (read-only). -->
             <xpath expr="//div[hasclass('oe_button_box')]//button[@name='action_view_picking']" position="attributes">
-                <attribute name="groups">stock.group_stock_user,purchase_multi_approval.group_procurement_manager</attribute>
+                <attribute name="groups">stock.group_stock_user,workflow_automation.group_procurement_manager</attribute>
             </xpath>
 
             <!-- Single statusbar: hide the native RFQ/PO statusbar and keep only

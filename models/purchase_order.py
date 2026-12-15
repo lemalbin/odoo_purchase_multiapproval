@@ -54,7 +54,7 @@ class PurchaseOrder(models.Model):
     @api.depends('company_id')
     @api.depends_context('uid')
     def _compute_approval_roles(self):
-        is_manager = self.env.user.has_group('purchase_multi_approval.group_procurement_manager')
+        is_manager = self.env.user.has_group('workflow_automation.group_procurement_manager')
         is_accountant = self.env.user.has_group('account.group_account_user') and not is_manager
         for order in self:
             order.approval_is_manager = is_manager
@@ -89,11 +89,11 @@ class PurchaseOrder(models.Model):
 
     def _notify_next_approver(self, template_ref, group_xmlid):
         """Notify the approver group. Email is STUBBED: only sent when the
-        parameter ``purchase_multi_approval.send_emails`` is '1' and SMTP is set.
+        parameter ``workflow_automation.send_emails`` is '1' and SMTP is set.
         Otherwise a chatter note is posted to the group for a visible trail."""
         self.ensure_one()
         send = self.env['ir.config_parameter'].sudo().get_param(
-            'purchase_multi_approval.send_emails', '0') == '1'
+            'workflow_automation.send_emails', '0') == '1'
         if send and template_ref:
             template = self.env.ref(template_ref, raise_if_not_found=False)
             if template:
@@ -123,8 +123,8 @@ class PurchaseOrder(models.Model):
             order.rejection_acknowledged = False
             order._log_approval('accountant', 'submit')
             order._notify_next_approver(
-                'purchase_multi_approval.mail_template_notify_manager',
-                'purchase_multi_approval.group_procurement_manager')
+                'workflow_automation.mail_template_notify_manager',
+                'workflow_automation.group_procurement_manager')
         return True
 
     def action_manager_confirm(self):

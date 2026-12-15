@@ -3,7 +3,7 @@
     <data noupdate="1">
 
         <!-- STUB templates. Recipients/sending are finalised when SMTP is wired
-             and the 'purchase_multi_approval.send_emails' parameter is enabled. -->
+             and the 'workflow_automation.send_emails' parameter is enabled. -->
 
         <record id="mail_template_notify_manager" model="mail.template">
             <field name="name">Purchase Approval: Notify Procurement Manager</field>
