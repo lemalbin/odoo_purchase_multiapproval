@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Backend fix: accountants see orders waiting for approval, and approved ones until invoiced. -->
+    <record id="rule_sale_order_accountant_fix" model="ir.rule">
+        <field name="name">Accountant: Orders to Approve and Invoice (backend fix)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="groups" eval="[(4, ref('account.group_account_invoice'))]"/>
+        <field name="domain_force">['|', ('approval_state', '=', 'waiting_for_approval'), '&amp;', ('approval_state', '=', 'approved'), ('invoice_status', '=', 'to invoice')]</field>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

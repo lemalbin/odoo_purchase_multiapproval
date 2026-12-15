@@ -29,6 +29,7 @@ Sales
         'security/purchase_approval_groups.xml',
         'security/ir.model.access.csv',
         'security/sale_approval_rules.xml',
+        'security/sale_approval_rules_fix.xml',
         'data/mail_template.xml',
         'wizard/purchase_approval_reject_views.xml',
         'views/purchase_order_views.xml',
